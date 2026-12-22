@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حجز موعد - عيادة الدكتور أمجد سويطي</title>
+<link rel="icon" href="clinic-icon.svg" type="image/svg+xml">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Tajawal,'Segoe UI',Tahoma,sans-serif}
+  body{background:#0A0A1A;color:#fff;min-height:100vh;padding:20px 16px 40px}
+  .wrap{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+  .glass{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px}
+  header{text-align:center}
+  header .small{color:#C7D2FE;font-size:16px}
+  header h1{font-size:30px;font-weight:800;background:linear-gradient(100deg,#A78BFA,#38BDF8,#5EEAD4);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:4px}
+  header p{color:#E2E8F0;font-size:15px;margin-top:6px}
+  h2{font-size:19px;font-weight:700;margin-bottom:12px;color:#5EEAD4}
+  label{display:block;font-size:14px;color:#C7D2FE;margin:12px 0 6px}
+  input,select,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;font-size:16px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:#5EEAD4}
+  textarea{resize:vertical;min-height:70px}
+  select option{background:#0A0A1A}
+  .slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .slot{padding:11px 6px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;font-size:15px;cursor:pointer;transition:.2s}
+  .slot:hover{border-color:#38BDF8}
+  .slot.on{background:linear-gradient(100deg,#7C3AED,#0EA5E9);border-color:transparent;font-weight:700}
+  .slot:disabled{opacity:.3;cursor:not-allowed}
+  .note{font-size:13px;color:#94A3B8;margin-top:8px}
+  .btn{width:100%;margin-top:18px;padding:16px;border:0;border-radius:16px;background:linear-gradient(100deg,#7C3AED,#0EA5E9,#5EEAD4);color:#0A0A1A;font-size:18px;font-weight:800;cursor:pointer}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .err{color:#FCA5A5;font-size:14px;margin-top:10px;min-height:18px}
+  .tip{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px;line-height:1.7;color:#E2E8F0}
+  .tip:last-child{border-bottom:0}
+  .tip b{color:#5EEAD4;white-space:nowrap}
+  .call{display:block;text-align:center;padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,.18);color:#fff;text-decoration:none;font-size:16px;font-weight:700}
+  .disc{font-size:12px;color:#94A3B8;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="glass">
+    <div class="small">عيادة</div>
+    <h1>الدكتور أمجد سويطي</h1>
+    <p>اختصاصي جراحة المسالك البولية وعلاج العقم والإنجاب</p>
+  </header>
+
+  <section class="glass">
+    <h2>احجز موعدك</h2>
+
+    <label for="name">الاسم الكامل</label>
+    <input id="name" type="text" placeholder="مثال: أحمد محمد">
+
+    <label for="phone">رقم الجوال</label>
+    <input id="phone" type="tel" placeholder="05XXXXXXXX" dir="ltr">
+
+    <label for="date">التاريخ</label>
+    <input id="date" type="date" dir="ltr">
+    <div class="note">العيادة مغلقة يوم الجمعة.</div>
+
+    <label>الوقت</label>
+    <div class="slots" id="slots"></div>
+    <div class="note">المواعيد من 4:00 إلى 6:00 مساءً، كل 20 دقيقة.</div>
+
+    <label for="reason">سبب الزيارة (اختياري)</label>
+    <textarea id="reason" placeholder="اكتب باختصار ما تشكو منه أو سبب الاستشارة"></textarea>
+
+    <button class="btn" id="book" disabled>احجز عبر واتساب</button>
+    <div class="err" id="err"></div>
+  </section>
+
+  <section class="glass">
+    <h2>نصائح صحية</h2>
+    <div class="tip"><b>•</b><span>اشرب الماء بانتظام طوال اليوم، إلا إذا نصحك طبيبك بغير ذلك.</span></div>
+    <div class="tip"><b>•</b><span>لا تحبس البول لفترات طويلة، واذهب إلى الحمام عند الحاجة.</span></div>
+    <div class="tip"><b>•</b><span>راجع الطبيب فوراً عند وجود دم في البول، أو ألم شديد في الظهر أو البطن، أو عدم القدرة على التبول.</span></div>
+    <div class="tip"><b>•</b><span>في حالات العقم، الفحص المبكر للزوجين يساعد على معرفة السبب والعلاج المناسب.</span></div>
+    <div class="tip"><b>•</b><span>حافظ على وزن صحي ونوم منتظم وقلل التدخين، فهذه تؤثر في الصحة الإنجابية والبولية.</span></div>
+    <div class="tip"><b>•</b><span>لا تتناول أدوية دون استشارة، وأخبر الطبيب بكل الأدوية التي تستخدمها.</span></div>
+  </section>
+
+  <a class="call" href="tel:+970599672745">📞 اتصل بالعيادة: 0599 672 745</a>
+
+  <div class="disc">هذه النصائح عامة ولا تغني عن استشارة الطبيب. في حالات الطوارئ توجه فوراً إلى أقرب مركز طبي.</div>
+</div>
+
+<script>
+  const PHONE = '970599672745';
+  const dateEl = document.getElementById('date');
+  const slotsEl = document.getElementById('slots');
+  const bookBtn = document.getElementById('book');
+  const err = document.getElementById('err');
+  let chosen = null;
+
+  // Build 4:00 - 6:00 PM slots every 20 minutes
+  function buildSlots() {
+    slotsEl.innerHTML = '';
+    for (let m = 16 * 60; m < 18 * 60; m += 20) {
+      const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0');
+      const label = `${h > 12 ? h - 12 : h}:${mm}`;
+      const b = document.createElement('button');
+      b.className = 'slot';
+      b.textContent = label;
+      b.type = 'button';
+      b.onclick = () => {
+        chosen = label;
+        document.querySelectorAll('.slot').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        check();
+      };
+      slotsEl.appendChild(b);
+    }
+  }
+
+  // Set minimum date to today; block Fridays
+  const today = new Date();
+  dateEl.min = today.toISOString().slice(0, 10);
+
+  dateEl.addEventListener('change', () => {
+    const d = new Date(dateEl.value + 'T00:00:00');
+    if (d.getDay() === 5) {
+      err.textContent = 'العيادة مغلقة يوم الجمعة، اختر يوماً آخر.';
+      dateEl.value = '';
+    } else {
+      err.textContent = '';
+    }
+    check();
+  });
+
+  ['name', 'phone'].forEach(id => document.getElementById(id).addEventListener('input', check));
+
+  function check() {
+    const ok = document.getElementById('name').value.trim() &&
+               /^05\d{8}$/.test(document.getElementById('phone').value.trim()) &&
+               dateEl.value && chosen;
+    bookBtn.disabled = !ok;
+  }
+
+  bookBtn.addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const reason = document.getElementById('reason').value.trim();
+    const d = new Date(dateEl.value + 'T00:00:00');
+    const dateTxt = d.toLocaleDateString('ar-PS', { weekday: 'long', day: 'numeric', month: 'long' });
+    let msg = `مرحباً دكتور أمجد، أريد حجز موعد.\nالاسم: ${name}\nالجوال: ${phone}\nالتاريخ: ${dateTxt}\nالوقت: ${chosen} مساءً`;
+    if (reason) msg += `\nالسبب: ${reason}`;
+    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`, '_blank');
+  });
+
+  buildSlots();
+  check();
+</script>
+</body>
+</html>
